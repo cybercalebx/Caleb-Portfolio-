@@ -351,6 +351,8 @@ export type Project = {
   github?: string;
   shots?: Shot[];
   note?: string;
+  /** The live site refuses to be shown inside a frame, so the Live tab links out instead. */
+  noFrame?: boolean;
 };
 
 export const PROJECTS: Record<string, Project> = {
@@ -389,6 +391,12 @@ export const PROJECTS: Record<string, Project> = {
       "Built the storefront: collection pages, product details, cart, newsletter signup, WhatsApp ordering with prefilled messages, and the SEO and social-sharing metadata.",
     stack: ["HTML", "CSS", "JavaScript", "WhatsApp ordering", "SEO / Open Graph"],
     live: "https://www.umucoluxury.com",
+    noFrame: true,
+    shots: [
+      { src: "/projects/umuco-home.webp", alt: "Umuco Luxury home page on a phone: Modern Fashion, African Soul", label: "Home", width: 780, height: 1382 },
+      { src: "/projects/umuco-collection.webp", alt: "Umuco Luxury collection with Mushanana outfits and View Details buttons", label: "Collection", width: 780, height: 1382 },
+      { src: "/projects/umuco-about.webp", alt: "Umuco Luxury about section with a rail of Mushanana outfits", label: "About", width: 780, height: 1382 },
+    ],
   },
   lab: {
     slug: "apa-security-lab",
@@ -402,7 +410,12 @@ export const PROJECTS: Record<string, Project> = {
     contribution: "Built the application and its authentication flow: sign-in, registration and password reset.",
     stack: ["Web application", "Authentication", "Vercel"],
     live: "https://apa-security-lab.vercel.app",
-    note: "Sign-in required. The preview shows the entry screen.",
+    note: "Sign-in required. Screenshots are from my signed-in account on a phone.",
+    noFrame: true,
+    shots: [
+      { src: "/projects/security-lab-overview.webp", alt: "APA Security Lab dashboard with login events, failed logins and security alerts", label: "Overview", width: 780, height: 1382 },
+      { src: "/projects/security-lab-events.webp", alt: "APA Security Lab login events and events-by-type chart", label: "Events", width: 780, height: 1382 },
+    ],
   },
   ledger: {
     slug: "prime-ledger",
@@ -417,6 +430,7 @@ export const PROJECTS: Record<string, Project> = {
     stack: ["Next.js", "Authentication", "Vercel"],
     live: "https://prime-ledger-next.vercel.app",
     note: "Demo only. No real funds.",
+    noFrame: true,
   },
   veyra: {
     slug: "veyra-estates",

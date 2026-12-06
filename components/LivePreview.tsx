@@ -15,6 +15,8 @@ type Props = {
   /** Load the live site automatically when it scrolls near (desktop only). */
   autoload?: boolean;
   priority?: boolean;
+  /** The site refuses framing: never load it in an iframe, link out instead. */
+  noFrame?: boolean;
 };
 
 /**
@@ -22,16 +24,16 @@ type Props = {
  * The iframe only loads when needed, never steals scroll (pointer events are off
  * until the visitor chooses to interact) and always offers a direct link out.
  */
-export default function LivePreview({ url, title, vw = 1440, vh = 900, device = "browser", shots = [], autoload = true, priority = false }: Props) {
+export default function LivePreview({ url, title, vw = 1440, vh = 900, device = "browser", shots = [], autoload = true, priority = false, noFrame = false }: Props) {
   const host = url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const tabs = [...shots.map((s) => s.label), "Live"];
+  const tabs = [...shots.map((s) => s.label), ...(noFrame ? [] : ["Live"])];
   const [tab, setTab] = useState(shots.length ? 0 : tabs.length - 1);
   const [load, setLoad] = useState(false);
   const [ready, setReady] = useState(false);
   const [interact, setInteract] = useState(false);
   const [scale, setScale] = useState(0.4);
   const box = useRef<HTMLDivElement>(null);
-  const isLive = tab === tabs.length - 1;
+  const isLive = !noFrame && tab === tabs.length - 1;
 
   // fit the virtual viewport to the frame width
   useEffect(() => {
@@ -106,6 +108,15 @@ export default function LivePreview({ url, title, vw = 1440, vh = 900, device = 
           />
         )}
 
+        {noFrame && !shots.length && (
+          <div className="lp-wait">
+            <span className="mono lp-wait-host">{host}</span>
+            <a className="btn btn-small" href={url} target="_blank" rel="noopener noreferrer">
+              Open the live site ↗
+            </a>
+          </div>
+        )}
+
         {isLive && (
           <>
             {load && (
@@ -154,7 +165,7 @@ export default function LivePreview({ url, title, vw = 1440, vh = 900, device = 
         <div className="lp-tabs mono" role="tablist" aria-label={`${title} views`}>
           {tabs.map((t, i) => (
             <button key={t} role="tab" aria-selected={tab === i} className={tab === i ? "is-active" : ""} onClick={() => setTab(i)}>
-              {i === tabs.length - 1 ? <span className="live-dot" aria-hidden="true" /> : null}
+              {!noFrame && i === tabs.length - 1 ? <span className="live-dot" aria-hidden="true" /> : null}
               {t}
             </button>
           ))}

@@ -10,8 +10,8 @@ type Frame = { vw: number; vh: number; device?: "browser" | "phone" };
 /** How each site is framed: its virtual viewport and device. */
 const FRAMES: Record<string, Frame> = {
   "apa-shield": { vw: 1440, vh: 900 },
-  "umuco-luxury": { vw: 390, vh: 780, device: "phone" },
-  "apa-security-lab": { vw: 1280, vh: 800 },
+  "umuco-luxury": { vw: 390, vh: 691, device: "phone" },
+  "apa-security-lab": { vw: 390, vh: 691, device: "phone" },
   "prime-ledger": { vw: 1280, vh: 800 },
   "veyra-estates": { vw: 1600, vh: 900 },
 };
@@ -131,6 +131,7 @@ export default function ProjectExplorer({ projects }: { projects: Project[] }) {
               device={frame.device}
               shots={p.shots}
               autoload={!p.shots?.length}
+              noFrame={p.noFrame}
             />
             {p.slug === "apa-shield" && (
               <figure className="ex-phone">
