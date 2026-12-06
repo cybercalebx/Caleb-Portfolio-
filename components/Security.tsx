@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AUDIT, LABS, SECURITY_AREAS, SECURITY_PHASES, SECURITY_TOOLS } from "@/lib/content";
+import { AUDIT, LAB_EVIDENCE, LABS, SECURITY_AREAS, SECURITY_PHASES, SECURITY_TOOLS } from "@/lib/content";
 import { getGsap, PIN_QUERY } from "@/lib/gsap";
 
 /**
@@ -201,8 +201,8 @@ export default function Security() {
           To secure a system, first learn how it breaks.
         </h2>
         <p className="section-intro" data-reveal>
-          My security practice runs on both sides of the wire: mapping and testing a lab network the way an attacker would, then detecting, analysing and
-          documenting what happened the way a defender has to.
+          My security practice runs on both sides of the wire: mapping and testing a lab network the way an attacker would, then detecting, triaging and
+          documenting what happened the way a SOC analyst has to.
         </p>
       </div>
 
@@ -377,6 +377,39 @@ export default function Security() {
               </li>
             ))}
           </ul>
+        </div>
+
+        <div className="lab-log">
+          <div className="lab-log-head" data-reveal>
+            <p className="kicker mono">
+              <span>02.e</span> From my lab sessions
+            </p>
+            <p className="lab-log-intro">Screenshots from my own practice environment. Open any entry to see the original.</p>
+          </div>
+          <ol className="lab-log-list">
+            {LAB_EVIDENCE.map((e, i) => (
+              <li key={e.title} data-reveal>
+                <span className="mono lab-log-n">{String(i + 1).padStart(2, "0")}</span>
+                <div className="lab-log-main">
+                  <h4>{e.title}</h4>
+                  <p>{e.body}</p>
+                </div>
+                <ul className="mono lab-log-tools" aria-label="Tools">
+                  {e.tools.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+                <div className="mono lab-log-links">
+                  {e.shots.map((s) => (
+                    <a key={s.src} href={s.src} target="_blank" rel="noopener">
+                      {s.label} <span aria-hidden="true">↗</span>
+                      <span className="sr-only"> ({e.title}, opens in a new tab)</span>
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

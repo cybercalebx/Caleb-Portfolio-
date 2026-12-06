@@ -106,7 +106,7 @@ export default function Chrome() {
         </nav>
         <div className="nav-right">
           {CV_URL ? (
-            <a className="nav-cv" href={CV_URL} download>
+            <a className="nav-cv" href={CV_URL} download="Caleb_Andrew_Omojowo_CV.pdf">
               CV ↓
             </a>
           ) : (
@@ -140,6 +140,11 @@ export default function Chrome() {
           ))}
         </nav>
         <div className="mmenu-foot">
+          {CV_URL && (
+            <a href={CV_URL} download="Caleb_Andrew_Omojowo_CV.pdf">
+              Download CV ↓
+            </a>
+          )}
           <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
           <a href={PERSON.whatsapp} target="_blank" rel="noopener noreferrer">
             WhatsApp

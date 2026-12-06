@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { CAPABILITIES, CREDENTIALS, CV_URL, PERSON, TIMELINE } from "@/lib/content";
 
 export function About() {
@@ -86,9 +85,17 @@ export function Credentials() {
         <div className="cv-slot" data-reveal>
           <span className="mono cv-label">Curriculum vitae</span>
           {CV_URL ? (
-            <a className="btn btn-dark" href={CV_URL} download>
-              Download CV <span aria-hidden="true">↓</span>
-            </a>
+            <>
+              <p className="cv-pending">One page: skills, projects, experience and certifications.</p>
+              <div className="cv-actions">
+                <a className="btn btn-dark" href={CV_URL} download="Caleb_Andrew_Omojowo_CV.pdf">
+                  Download CV <span aria-hidden="true">↓</span>
+                </a>
+                <a className="btn btn-line-dark" href={CV_URL} target="_blank" rel="noopener">
+                  View <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </>
           ) : (
             <>
               <p className="cv-pending">My CV is being finalised and will be available to download here shortly.</p>
@@ -102,36 +109,28 @@ export function Credentials() {
 
       <ul className="cert-list">
         {CREDENTIALS.map((c, i) => (
-          <li key={c.title} className={`cert ${i === 0 ? "cert-main" : ""}`} data-reveal>
-            <a href={c.view} target="_blank" rel="noopener" className="cert-img reveal-frame" aria-label={`View certificate: ${c.title}`}>
-              <Image src={c.image.src} alt={c.image.alt} width={c.image.width} height={c.image.height} sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 100vw"} />
-            </a>
-            <div className="cert-meta">
-              <span className="mono cert-issuer">{c.issuer}</span>
-              <h3>{c.title}</h3>
-              <dl className="mono">
-                <div>
-                  <dt>issued</dt>
-                  <dd>{c.date}</dd>
-                </div>
-                {c.id && (
-                  <div>
-                    <dt>credential</dt>
-                    <dd>{c.id}</dd>
-                  </div>
-                )}
-              </dl>
-              <div className="cert-links mono">
-                <a href={c.view} target="_blank" rel="noopener">
-                  view ↗
-                </a>
-                {c.verify && (
-                  <a href={c.verify} target="_blank" rel="noopener noreferrer">
-                    verify on coursera ↗
-                  </a>
-                )}
+          <li key={c.title} className="cert" data-reveal>
+            <span className="mono cert-no" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="mono cert-issuer">{c.issuer}</span>
+            <h3>{c.title}</h3>
+            <dl className="mono">
+              <div>
+                <dt>issued</dt>
+                <dd>{c.date}</dd>
               </div>
-            </div>
+              {c.id && (
+                <div>
+                  <dt>credential</dt>
+                  <dd>{c.id}</dd>
+                </div>
+              )}
+            </dl>
+            <a className="btn btn-line-dark cert-view" href={c.view} target="_blank" rel="noopener noreferrer">
+              View certificate <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens {c.issuer} in a new tab)</span>
+            </a>
           </li>
         ))}
       </ul>

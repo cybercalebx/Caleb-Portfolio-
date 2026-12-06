@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   }
 
   // honeypot: real visitors never fill this field
-  if (typeof data.company === "string" && data.company.trim() !== "") {
+  if (typeof data.botcheck === "string" && data.botcheck.trim() !== "") {
     return NextResponse.json({ success: true });
   }
 

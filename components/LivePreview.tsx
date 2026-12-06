@@ -44,7 +44,7 @@ export default function LivePreview({ url, title, vw = 1440, vh = 900, device = 
 
   // lazy autoload on capable screens
   useEffect(() => {
-    if (!autoload || !isLive || load) return;
+    if (!autoload || !isLive || load || process.env.NEXT_PUBLIC_STATIC_PREVIEW) return;
     const el = box.current;
     if (!el) return;
     const capable = window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches;
@@ -128,7 +128,11 @@ export default function LivePreview({ url, title, vw = 1440, vh = 900, device = 
             {!ready && (
               <div className="lp-wait">
                 <span className="mono lp-wait-host">{host}</span>
-                {load ? (
+                {process.env.NEXT_PUBLIC_STATIC_PREVIEW ? (
+                  <span className="mono lp-wait-t" style={{ animation: "none", textAlign: "center", padding: "0 16px" }}>
+                    Live preview runs on the deployed site. Use “open ↗”.
+                  </span>
+                ) : load ? (
                   <span className="mono lp-wait-t">connecting…</span>
                 ) : (
                   <button className="btn btn-small" onClick={() => setLoad(true)}>

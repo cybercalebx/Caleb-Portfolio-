@@ -12,6 +12,10 @@ export default function Contact() {
     e.preventDefault();
     const form = e.currentTarget;
     const fd = new FormData(form);
+    if (process.env.NEXT_PUBLIC_STATIC_PREVIEW) {
+      setStatus({ kind: "error", msg: "This is a static preview, so messages can’t be sent from here. The form works on the live site." });
+      return;
+    }
     setStatus({ kind: "sending" });
     try {
       const res = await fetch("/api/contact", {
@@ -22,7 +26,7 @@ export default function Contact() {
           email: fd.get("email"),
           subject: fd.get("subject"),
           message: fd.get("message"),
-          company: fd.get("company"), // honeypot
+          botcheck: fd.get("botcheck"), // honeypot
         }),
       });
       if (res.ok) {
@@ -102,8 +106,8 @@ export default function Contact() {
             <textarea name="message" required rows={5} maxLength={5000} />
           </label>
           <label className="hp" aria-hidden="true">
-            Company
-            <input name="company" tabIndex={-1} autoComplete="off" />
+            Leave this field empty
+            <input name="botcheck" type="text" tabIndex={-1} autoComplete="new-password" data-lpignore="true" data-1p-ignore />
           </label>
           <div className="cform-foot">
             <button className="btn btn-lime" type="submit" disabled={status.kind === "sending"}>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import HeroNetwork, { type NetStats } from "./HeroNetwork";
 import { PERSON } from "@/lib/content";
@@ -18,14 +19,43 @@ export default function Hero() {
       </div>
 
       <div className="hero-grid">
-        <p className="hero-meta mono">
-          <span className="dot" aria-hidden="true" />
-          <span>{PERSON.name}</span>
-          <span className="sep">/</span>
-          <span>Automation &amp; Cybersecurity</span>
-          <span className="sep">/</span>
-          <span>{PERSON.location}</span>
-        </p>
+        <div className="id-card">
+          <figure className="id-photo">
+            <Image src="/caleb-portrait.webp" alt={`Portrait of ${PERSON.name}`} width={400} height={500} sizes="96px" priority />
+            <span className="id-tint" aria-hidden="true" />
+            <span className="id-grid" aria-hidden="true" />
+            <span className="id-face" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="id-line" aria-hidden="true" />
+          </figure>
+          <dl className="id-meta mono">
+            <div>
+              <dt>subject</dt>
+              <dd className="id-name">{PERSON.name}</dd>
+            </div>
+            <div>
+              <dt>focus</dt>
+              <dd>Automation &amp; Cybersecurity</dd>
+            </div>
+            <div>
+              <dt>region</dt>
+              <dd>{PERSON.location}</dd>
+            </div>
+            <div aria-hidden="true">
+              <dt>status</dt>
+              <dd className="id-status">
+                <span className="s-scan">scanning…</span>
+                <span className="s-ok">
+                  <span className="dot" /> identity verified
+                </span>
+              </dd>
+            </div>
+          </dl>
+        </div>
 
         <h1 id="hero-title" className="hero-title">
           <span className="line">

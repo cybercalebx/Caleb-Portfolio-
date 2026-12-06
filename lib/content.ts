@@ -19,7 +19,7 @@ export const PERSON = {
  * once the CV has been added to /public/docs. While it is null, the site shows a
  * "CV coming soon" state with an email request link instead of a broken download.
  */
-export const CV_URL: string | null = null;
+export const CV_URL: string | null = "/docs/caleb-andrew-omojowo-cv.pdf";
 
 export const NAV = [
   { id: "automation", label: "Automation", index: "01" },
@@ -221,6 +221,7 @@ export const SECURITY_PHASES: SecurityPhase[] = [
 ];
 
 export const SECURITY_AREAS = [
+  "SOC analysis",
   "Security monitoring",
   "Vulnerability assessment",
   "Threat analysis",
@@ -233,17 +234,22 @@ export type Tool = { name: string; role: string; areas: number[] };
 
 /** areas[] indexes SECURITY_AREAS. */
 export const SECURITY_TOOLS: Tool[] = [
-  { name: "Wazuh", role: "SIEM · host monitoring", areas: [0, 2, 4] },
-  { name: "Suricata", role: "Network IDS", areas: [0, 2, 3] },
-  { name: "Wireshark", role: "Packet analysis", areas: [2, 3] },
-  { name: "Nmap", role: "Discovery · scanning", areas: [1, 3] },
-  { name: "Metasploit", role: "Exploitation (lab)", areas: [1, 2] },
-  { name: "Burp Suite", role: "Web app testing", areas: [1, 5] },
-  { name: "Ubuntu", role: "Linux administration", areas: [3, 4] },
-  { name: "MITRE ATT&CK", role: "Threat framework", areas: [0, 2] },
+  { name: "Wazuh", role: "SIEM · host monitoring", areas: [0, 1, 3, 5] },
+  { name: "Suricata", role: "Network IDS", areas: [0, 1, 3, 4] },
+  { name: "Wireshark", role: "Packet analysis", areas: [0, 3, 4] },
+  { name: "Nmap", role: "Discovery · scanning", areas: [2, 4] },
+  { name: "Metasploit", role: "Exploitation (lab)", areas: [2, 3] },
+  { name: "Burp Suite", role: "Web app testing", areas: [2, 6] },
+  { name: "Ubuntu", role: "Linux administration", areas: [4, 5] },
+  { name: "MITRE ATT&CK", role: "Threat framework", areas: [0, 1, 3] },
+  { name: "VirusTotal", role: "File & hash reputation", areas: [0, 3] },
+  { name: "Kali Linux", role: "Testing platform", areas: [2, 4, 5] },
 ];
 
 export const LABS = [
+  "SOC analysis",
+  "Malware triage (VirusTotal)",
+  "DNS reconnaissance",
   "Vulnerability assessment",
   "Web security",
   "Network security",
@@ -252,6 +258,55 @@ export const LABS = [
   "Burp Suite",
   "Log analysis",
   "Incident response",
+];
+
+export type LabEntry = { title: string; tools: string[]; body: string; shots: { label: string; src: string }[] };
+
+/** Screenshots from Caleb's own lab sessions. Linked, never shown inline. */
+export const LAB_EVIDENCE: LabEntry[] = [
+  {
+    title: "Wazuh alerts mapped to MITRE ATT&CK",
+    tools: ["Wazuh", "VirusTotal", "MITRE ATT&CK"],
+    body: "Wazuh with the VirusTotal integration flagging a test malware file (T1203), alongside sudo and PAM login events, each mapped to an ATT&CK technique.",
+    shots: [{ label: "View screenshot", src: "/lab/wazuh-mitre-virustotal.webp" }],
+  },
+  {
+    title: "Hash triage on VirusTotal",
+    tools: ["VirusTotal"],
+    body: "Checking a file hash against 69 engines. The sample is the EICAR antivirus test file, used to confirm detections work.",
+    shots: [{ label: "View screenshot", src: "/lab/virustotal-eicar.webp" }],
+  },
+  {
+    title: "DNS traffic analysis",
+    tools: ["Wireshark", "Kali Linux"],
+    body: "Capturing traffic on a lab interface and filtering DNS queries and responses to see which hosts a machine resolves.",
+    shots: [{ label: "View screenshot", src: "/lab/wireshark-dns.webp" }],
+  },
+  {
+    title: "Passive DNS reconnaissance",
+    tools: ["DNSDumpster"],
+    body: "Mapping a domain’s subdomains, hosting networks and exposed service banners from public DNS data.",
+    shots: [{ label: "View screenshot", src: "/lab/dnsdumpster-recon.webp" }],
+  },
+  {
+    title: "Exploit research: vsftpd 2.3.4 and MySQL",
+    tools: ["Searchsploit", "Metasploit"],
+    body: "Looking up known vulnerabilities for service versions found during scanning, then locating the matching Metasploit modules.",
+    shots: [
+      { label: "Searchsploit", src: "/lab/searchsploit-vsftpd.webp" },
+      { label: "Metasploit", src: "/lab/metasploit-console.webp" },
+      { label: "MySQL search", src: "/lab/metasploit-mysql-search.webp" },
+    ],
+  },
+  {
+    title: "Linux networking and permissions",
+    tools: ["Kali Linux", "Ubuntu"],
+    body: "Reading interface configuration and managing file permissions with chmod in a virtualised Kali environment.",
+    shots: [
+      { label: "Network config", src: "/lab/kali-network.webp" },
+      { label: "Permissions", src: "/lab/linux-permissions.webp" },
+    ],
+  },
 ];
 
 /** Facts copied from /public/docs/botium-toys-security-audit.pdf. */
@@ -303,21 +358,22 @@ export const PROJECTS: Record<string, Project> = {
     slug: "apa-shield",
     index: "01",
     name: "APA Shield",
-    kind: "Cybersecurity · email & domain exposure",
+    kind: "Cybersecurity · exposure scanning",
     summary:
-      "A scanning interface that checks an email address for known breach exposure and audits a domain’s email security records (SPF, DKIM, DMARC, SSL, DNSSEC), then turns the result into a score and prioritised actions.",
+      "A security dashboard that checks an email address for breach exposure, audits a domain’s email security records (SPF, DKIM, DMARC, SSL, DNSSEC) and verifies links for phishing, malware and redirects, then turns each result into a score and clear next steps.",
     problem:
       "Most people and small businesses only find out an account or domain is exposed after it has been abused. The warning signs exist, but they are scattered and written for specialists.",
     contribution:
-      "Designed and built the product end to end: scan modes, validation, progress feedback, the scoring model, the breach and domain views and the prioritised recommendations.",
-    stack: ["React 19", "Vite", "SVG data visualisation", "Vercel"],
+      "Designed and built the product end to end: the dashboard, email, domain, full and link scans, scoring and results views, reports, alerts, notifications, settings, light and dark themes, and sign-in with a guest demo mode.",
+    stack: ["React 19", "Vite", "Supabase (auth, database, edge functions)", "Vercel"],
     status:
-      "MVP. Results are currently generated in the browser to demonstrate the experience; connecting real breach-intelligence and DNS lookups is the next step.",
+      "Demo mode. Scan results are simulated until the breach-lookup and DNS-check services are connected, and the app labels them that way.",
     live: "https://apa-shield.vercel.app",
     github: "https://github.com/cybercalebx/Apa-shield-",
     shots: [
-      { src: "/projects/apa-shield-home.webp", alt: "APA Shield scan screen with email, domain and full scan modes", label: "Scan", width: 1440, height: 900 },
-      { src: "/projects/apa-shield-result.webp", alt: "APA Shield results with overall security score and score trend", label: "Result", width: 1440, height: 900 },
+      { src: "/projects/apa-shield-dashboard.webp", alt: "APA Shield dashboard with email, domain, link verification and full scan options in a purple sidebar layout", label: "Dashboard", width: 1440, height: 900 },
+      { src: "/projects/apa-shield-scan.webp", alt: "APA Shield scan screen with email, domain and full scan modes and a demo-mode notice", label: "Scan", width: 1440, height: 900 },
+      { src: "/projects/apa-shield-results.webp", alt: "APA Shield email scan results with security score, breaches found and urgent actions", label: "Result", width: 1440, height: 900 },
     ],
   },
   umuco: {
@@ -377,27 +433,11 @@ export const PROJECTS: Record<string, Project> = {
   },
 };
 
-export const ARCHIVE = [
-  {
-    name: "Darl Empire",
-    kind: "Website · e-commerce",
-    body: "A responsive storefront for a hair and lashes brand.",
-    live: "https://darl-empire.vercel.app",
-    github: "https://github.com/cybercalebx/Darl--empire-",
-  },
-];
-
 /* ------------------------------------------------------------------ */
 /* About, experience, credentials                                      */
 /* ------------------------------------------------------------------ */
 
 export const TIMELINE = [
-  {
-    when: "2024 — now",
-    title: "Marketing Team Member",
-    org: "Automation Prime Africa",
-    body: "Part of the marketing team: digital campaigns, content, lead generation and customer engagement for a company that builds AI automation solutions.",
-  },
   {
     when: "Apr 2026",
     title: "Google Cybersecurity Certificate coursework",
@@ -409,6 +449,12 @@ export const TIMELINE = [
     title: "Cybersecurity training programme",
     org: "TS Academy",
     body: "Completed a four-month cybersecurity training programme, satisfying all programme requirements. Certified August 21, 2026.",
+  },
+  {
+    when: "Aug 2026 — now",
+    title: "Marketing Team Member",
+    org: "Automation Prime Africa",
+    body: "Part of the marketing team: digital campaigns, content, lead generation and customer engagement for a company that builds AI automation solutions.",
   },
   {
     when: "Ongoing",
@@ -423,9 +469,8 @@ export type Credential = {
   issuer: string;
   date: string;
   id?: string;
-  image: { src: string; width: number; height: number; alt: string };
+  /** Where "View certificate" takes visitors. */
   view: string;
-  verify?: string;
 };
 
 export const CREDENTIALS: Credential[] = [
@@ -434,24 +479,19 @@ export const CREDENTIALS: Credential[] = [
     issuer: "TS Academy",
     date: "August 21, 2026",
     id: "TSKZB39Y9QHRYR",
-    image: { src: "/certs/ts-academy-cybersecurity.webp", width: 1200, height: 691, alt: "TS Academy certificate in Cybersecurity awarded to Caleb Andrew Omojowo" },
-    view: "/docs/ts-academy-cybersecurity-certificate.pdf",
+    view: "https://certificates.tsacademyonline.com/student/dashboard",
   },
   {
     title: "Foundations of Cybersecurity",
     issuer: "Google · Coursera",
     date: "April 23, 2026",
-    image: { src: "/certs/google-foundations-of-cybersecurity.webp", width: 795, height: 609, alt: "Google course certificate for Foundations of Cybersecurity" },
-    view: "/certs/google-foundations-of-cybersecurity.webp",
-    verify: "https://coursera.org/verify/WEPWHWEOPJ2X",
+    view: "https://coursera.org/verify/WEPWHWEOPJ2X",
   },
   {
     title: "Play It Safe: Manage Security Risks",
     issuer: "Google · Coursera",
     date: "April 28, 2026",
-    image: { src: "/certs/google-play-it-safe.webp", width: 785, height: 625, alt: "Google course certificate for Play It Safe: Manage Security Risks" },
-    view: "/certs/google-play-it-safe.webp",
-    verify: "https://coursera.org/verify/5JOZWFX60WUH",
+    view: "https://coursera.org/verify/5JOZWFX60WUH",
   },
 ];
 
@@ -464,11 +504,11 @@ export const CAPABILITIES = [
   {
     area: "Cybersecurity",
     primary: true,
-    items: ["Vulnerability assessment", "Security monitoring", "Threat analysis", "Email & domain security", "Security auditing", "OWASP Top 10"],
+    items: ["SOC analysis", "Vulnerability assessment", "Security monitoring", "Threat analysis", "Email & domain security", "Security auditing", "OWASP Top 10"],
   },
   {
     area: "Web development",
     primary: false,
-    items: ["Next.js", "React", "JavaScript / TypeScript", "HTML & CSS", "Responsive design", "API integration"],
+    items: ["Next.js", "React", "JavaScript / TypeScript", "Python", "HTML & CSS", "Responsive design", "API integration"],
   },
 ];
