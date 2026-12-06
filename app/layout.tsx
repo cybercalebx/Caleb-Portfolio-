@@ -32,6 +32,14 @@ export const metadata: Metadata = {
     title: "Caleb Andrew Omojowo — Automation & Cybersecurity",
     description: "I build intelligent systems. I understand how to secure them.",
     type: "website",
+    url: "/",
+    siteName: "Caleb Andrew Omojowo",
+    locale: "en_NG",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Caleb Andrew Omojowo — Automation & Cybersecurity",
+    description: "I build intelligent systems. I understand how to secure them.",
   },
 };
 
