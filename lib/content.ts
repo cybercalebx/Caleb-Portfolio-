@@ -105,6 +105,8 @@ export const WORKFLOW: WorkflowStage[] = [
   },
 ];
 
+export const APA_URL = "https://www.automationprimeafrica.com";
+
 /** Real places where automation thinking has been applied. Keep this list honest. */
 export const AUTOMATION_APPLIED = [
   {
@@ -127,6 +129,7 @@ export const AUTOMATION_APPLIED = [
   },
   {
     label: "Automation Prime Africa",
+    url: APA_URL,
     title: "Marketing team",
     flow: ["Campaign", "Leads", "Conversations"],
     body: "As part of the marketing team I help businesses understand what AI automation can do for them.",
@@ -451,7 +454,7 @@ export const PROJECTS: Record<string, Project> = {
 /* About, experience, credentials                                      */
 /* ------------------------------------------------------------------ */
 
-export const TIMELINE = [
+export const TIMELINE: { when: string; title: string; org: string; url?: string; body: string }[] = [
   {
     when: "Apr 2026",
     title: "Google Cybersecurity Certificate coursework",
@@ -468,6 +471,7 @@ export const TIMELINE = [
     when: "Aug 2026 — now",
     title: "Marketing Team Member",
     org: "Automation Prime Africa",
+    url: APA_URL,
     body: "Part of the marketing team: digital campaigns, content, lead generation and customer engagement for a company that builds AI automation solutions.",
   },
   {

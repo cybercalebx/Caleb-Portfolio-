@@ -1,4 +1,4 @@
-import { CAPABILITIES, CREDENTIALS, CV_URL, PERSON, TIMELINE } from "@/lib/content";
+import { APA_URL, CAPABILITIES, CREDENTIALS, CV_URL, PERSON, TIMELINE } from "@/lib/content";
 
 export function About() {
   return (
@@ -22,8 +22,11 @@ export function About() {
             I am interested in the place where systems get smarter and where they get attacked, because it is usually the same place.
           </p>
           <p data-reveal>
-            I work across automation, cybersecurity and software development. On the automation side, I am part of the marketing team at Automation
-            Prime Africa, helping businesses understand what AI-powered automation can do for them, and I build small, practical flows of my own.
+            I work across automation, cybersecurity and software development. On the automation side, I am part of the marketing team at{" "}
+            <a className="inline-link" href={APA_URL} target="_blank" rel="noopener noreferrer">
+              Automation Prime Africa
+            </a>
+            , helping businesses understand what AI-powered automation can do for them, and I build small, practical flows of my own.
           </p>
           <p data-reveal>
             On the security side, I have completed a four-month cybersecurity programme at TS Academy and Google’s cybersecurity coursework, and I keep
@@ -59,7 +62,13 @@ export function About() {
               <span className="mono tl-when">{t.when}</span>
               <div className="tl-main">
                 <h3>{t.title}</h3>
-                <span className="tl-org">{t.org}</span>
+                {t.url ? (
+                  <a className="tl-org tl-org-link" href={t.url} target="_blank" rel="noopener noreferrer">
+                    {t.org} ↗
+                  </a>
+                ) : (
+                  <span className="tl-org">{t.org}</span>
+                )}
               </div>
               <p>{t.body}</p>
             </li>

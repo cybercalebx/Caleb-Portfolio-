@@ -261,7 +261,13 @@ export default function Automation() {
         <ul className="applied-list">
           {AUTOMATION_APPLIED.map((a) => (
             <li key={a.title} data-reveal>
-              <span className="mono applied-label">{a.label}</span>
+              {"url" in a && a.url ? (
+                <a className="mono applied-label applied-label-link" href={a.url} target="_blank" rel="noopener noreferrer">
+                  {a.label} ↗
+                </a>
+              ) : (
+                <span className="mono applied-label">{a.label}</span>
+              )}
               <h3>{a.title}</h3>
               <ol className="flow mono" aria-label={`${a.title} flow`}>
                 {a.flow.map((f) => (

@@ -3485,3 +3485,21 @@ section {
     stroke-dasharray: none;
   }
 }
+
+/* External links to Automation Prime Africa */
+.inline-link,
+.tl-org-link,
+.applied-label-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--lime) 70%, transparent);
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+.inline-link:hover,
+.tl-org-link:hover,
+.applied-label-link:hover {
+  text-decoration-color: currentColor;
+}
+.applied-label-link { display: inline-block; }
