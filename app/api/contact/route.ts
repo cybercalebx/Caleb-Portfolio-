@@ -49,7 +49,10 @@ export async function POST(request: Request) {
       html: `<p><b>Name:</b> ${esc(name)}</p><p><b>Email:</b> ${esc(email)}</p><p>${esc(message).replace(/\n/g, "<br>")}</p>`,
     });
     return NextResponse.json({ success: true, messageId: info.messageId });
-  } catch {
+  } catch (err) {
+    // Shows up in Vercel → Logs. EAUTH means Gmail rejected SMTP_USER / SMTP_PASS (use an App Password).
+    const e = err as { code?: string; responseCode?: number; message?: string };
+    console.error("contact: send failed", e.code, e.responseCode, e.message);
     return NextResponse.json({ error: "The message could not be sent. Please email me directly." }, { status: 502 });
   }
 }
