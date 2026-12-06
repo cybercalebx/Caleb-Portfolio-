@@ -1,43 +1,55 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const display = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  axes: ["wdth"],
+  variable: "--font-display",
+  display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const sans = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-sans",
+  display: "swap",
 });
 
-const inter = Inter({
+const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Caleb Andrew Omojowo — Cybersecurity Analyst & Web Developer",
+  metadataBase: new URL("https://caleb-portfolio-bice.vercel.app"),
+  title: "Caleb Andrew Omojowo — Automation & Cybersecurity",
   description:
-    "Cybersecurity Analyst and Web Developer specializing in vulnerability assessment, security monitoring, email security analysis, and secure web development.",
+    "I build intelligent systems and I understand how to secure them. Automation, cybersecurity and software development by Caleb Andrew Omojowo.",
+  openGraph: {
+    title: "Caleb Andrew Omojowo — Automation & Cybersecurity",
+    description: "I build intelligent systems. I understand how to secure them.",
+    type: "website",
+  },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#121413",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${inter.variable}`}
-    >
-      <body>{children}</body>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }
