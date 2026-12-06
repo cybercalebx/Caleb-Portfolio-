@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL, structuredData } from "@/lib/seo";
 
 const display = Archivo({
   subsets: ["latin"],
@@ -24,7 +25,26 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://caleb-portfolio-bice.vercel.app"),
+  metadataBase: new URL(SITE_URL),
+  applicationName: "Caleb Andrew Omojowo",
+  authors: [{ name: "Caleb Andrew Omojowo", url: SITE_URL }],
+  creator: "Caleb Andrew Omojowo",
+  keywords: [
+    "Caleb Andrew Omojowo",
+    "Caleb Omojowo",
+    "cybersecurity",
+    "SOC analyst",
+    "automation",
+    "AI automation",
+    "workflow automation",
+    "web developer",
+    "Next.js",
+    "Nigeria",
+    "APA Shield",
+    "Automation Prime Africa",
+  ],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   title: "Caleb Andrew Omojowo — Automation & Cybersecurity",
   description:
     "I build intelligent systems and I understand how to secure them. Automation, cybersecurity and software development by Caleb Andrew Omojowo.",
@@ -53,6 +73,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }}
+        />
         <a className="skip" href="#main">
           Skip to content
         </a>
